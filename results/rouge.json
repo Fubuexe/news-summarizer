@@ -1,0 +1,28 @@
+{
+  "source": "notebooks/colab_run.ipynb, Colab T4 GPU",
+  "train_articles": 5000,
+  "epochs": 3,
+  "test_articles": 200,
+  "rouge": {
+    "TF-IDF": {
+      "rouge1": 31.2,
+      "rouge2": 10.9,
+      "rougeL": 18.97
+    },
+    "T5": {
+      "rouge1": 40.83,
+      "rouge2": 18.24,
+      "rougeL": 28.08
+    }
+  },
+  "validation_rouge1_by_epoch": [
+    40.44,
+    40.31,
+    40.85
+  ],
+  "validation_loss_by_epoch": [
+    1.7995,
+    1.7989,
+    1.8047
+  ]
+}

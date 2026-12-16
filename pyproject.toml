@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "news-summarizer"
+version = "1.0.0"
+description = "Summarize news articles: TF-IDF against a fine-tuned T5"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mohamed Ayman Elzagh" }]
+dependencies = ["numpy>=1.24", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+t5 = ["torch", "transformers>=4.46", "datasets", "evaluate", "rouge_score", "accelerate",
+      "sentencepiece"]
+
+[tool.setuptools]
+packages = ["summarizer"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["notebooks"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
